@@ -102,7 +102,7 @@ start()
       <div class="scene" @click="flipped = !flipped">
         <div class="flip" :class="{ flipped }">
           <div class="face front">
-            <div class="word">{{ card.Word }} <span class="pos">{{ card['Part of Speech'] }}</span></div>
+            <div class="word">{{ card.Word }}</div>
             <div class="trans">{{ card['Arabic Transcription'] }}</div>
             <div class="hint">اضغط للقلب</div>
           </div>
