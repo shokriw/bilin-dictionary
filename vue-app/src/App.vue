@@ -45,6 +45,7 @@ const visible = computed(() => filtered.value.slice(0, shown.value))
 
 <template>
   <main>
+    <template v-if="view !== 'flashcards'">
     <h1>قاموس البيلين — النسخة العربية</h1>
     <p>{{ entries.length.toLocaleString('ar-EG') }} مدخلًا من قاموس راينيش للغة البيلين، بمعانٍ عربية ونطق مكتوب بالحروف العربية.
       <a href="../index.html">English</a> · <a href="../arabic.html">النسخة الثابتة</a></p>
@@ -52,6 +53,7 @@ const visible = computed(() => filtered.value.slice(0, shown.value))
       <a href="#/" :class="{ active: view === 'dictionary' }">القاموس</a> ·
       <a href="#/flashcards" :class="{ active: view === 'flashcards' }">بطاقات تعليمية</a>
     </nav>
+    </template>
     <Flashcards v-if="view === 'flashcards'" :entries="entries" />
     <template v-else>
     <input v-model="query" type="search" placeholder="ابحث بالكلمة أو النطق أو المعنى العربي…"
