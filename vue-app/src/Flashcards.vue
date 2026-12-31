@@ -79,7 +79,6 @@ start()
 <template>
   <section>
     <div class="dashboard">
-      <div class="stat"><strong>{{ entries.length.toLocaleString('ar-EG') }}</strong><span>إجمالي البطاقات</span></div>
       <div class="stat"><strong>{{ learned.toLocaleString('ar-EG') }}</strong><span>كلمات تعلّمتها</span></div>
       <div class="stat"><strong>{{ toReview.toLocaleString('ar-EG') }}</strong><span>كلمات للمراجعة</span></div>
       <div class="stat"><strong>{{ percent }}٪</strong><span>نسبة التعلّم</span></div>
@@ -87,14 +86,6 @@ start()
     <div class="bar"><div class="fill learn" :style="{ width: percent + '%' }"></div></div>
 
     <div class="controls">
-      <label>التصنيف
-        <select v-model="category" @change="start()">
-          <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>
-        </select>
-      </label>
-      <label class="check"><input type="checkbox" v-model="shuffleMode" @change="start()"> وضع الخلط</label>
-      <button @click="start()">خلط / إعادة</button>
-      <button @click="randomCard">بطاقة عشوائية</button>
       <button :disabled="!toReview" @click="reviewDifficult">مراجعة الصعب ({{ toReview }})</button>
     </div>
 
@@ -137,7 +128,7 @@ start()
 </template>
 
 <style scoped>
-.dashboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin: .8rem 0; }
+.dashboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .8rem 0; }
 .stat { background: #fff; border: 1px solid #e3dccb; border-radius: 12px; padding: .8rem; text-align: center; }
 .stat strong { display: block; font-size: 1.5rem; color: #7a4b00; }
 .stat span { color: #666; font-size: .85rem; }
