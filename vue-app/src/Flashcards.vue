@@ -97,7 +97,6 @@ start()
     </div>
 
     <template v-else-if="card">
-      <p>بطاقة {{ index + 1 }} من {{ deck.length }} · {{ deckProgress }}٪</p>
       <div class="bar"><div class="fill" :style="{ width: deckProgress + '%' }"></div></div>
 
       <div class="scene" @click="flipped = !flipped">
