@@ -14,7 +14,7 @@ A searchable digital edition of entries from Leo Reinisch's *Die Bilin-Sprache* 
 - `index.html` — standalone searchable dictionary (open in a browser, or serve via GitHub Pages)
 - `data/dictionary.csv` — full dataset: Page, Word, Part of Speech, English Meaning, Arabic Equivalent
 - `arabic.html` — standalone searchable Arabic (RTL) dictionary: [live site](https://shokriw.github.io/bilin-dictionary/arabic.html)
-- `vue/` — built Vue 3 version of the Arabic dictionary: [live site](https://shokriw.github.io/bilin-dictionary/vue/)
+- `vue/` — built Vue 3 version of the Arabic dictionary, including a flashcards mode at `#/flashcards`: [live site](https://shokriw.github.io/bilin-dictionary/vue/)
 - `vue-app/` — Vue 3 + Vite source for `vue/` (`npm install && npm run build`)
 - `data/dictionary_arabic.csv` — Arabic dataset: Page, Word, Arabic Transcription, Part of Speech, Arabic Meaning, English Meaning, Arabic Equivalent
 

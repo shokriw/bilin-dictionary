@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import csvText from './dictionary_arabic.csv?raw'
+import Flashcards from './Flashcards.vue'
 
 function parseCsv(text) {
   const rows = []
@@ -23,6 +24,10 @@ function parseCsv(text) {
 }
 
 const entries = parseCsv(csvText)
+const view = ref(location.hash === '#/flashcards' ? 'flashcards' : 'dictionary')
+window.addEventListener('hashchange', () => {
+  view.value = location.hash === '#/flashcards' ? 'flashcards' : 'dictionary'
+})
 const query = ref('')
 const shown = ref(60)
 
@@ -43,6 +48,12 @@ const visible = computed(() => filtered.value.slice(0, shown.value))
     <h1>قاموس البيلين — النسخة العربية</h1>
     <p>{{ entries.length.toLocaleString('ar-EG') }} مدخلًا من قاموس راينيش للغة البيلين، بمعانٍ عربية ونطق مكتوب بالحروف العربية.
       <a href="../index.html">English</a> · <a href="../arabic.html">النسخة الثابتة</a></p>
+    <nav>
+      <a href="#/" :class="{ active: view === 'dictionary' }">القاموس</a> ·
+      <a href="#/flashcards" :class="{ active: view === 'flashcards' }">بطاقات تعليمية</a>
+    </nav>
+    <Flashcards v-if="view === 'flashcards'" :entries="entries" />
+    <template v-else>
     <input v-model="query" type="search" placeholder="ابحث بالكلمة أو النطق أو المعنى العربي…"
            @input="shown = 60">
     <p>{{ filtered.length.toLocaleString('ar-EG') }} نتيجة</p>
@@ -55,6 +66,7 @@ const visible = computed(() => filtered.value.slice(0, shown.value))
       <div class="page">صفحة {{ e.Page }}</div>
     </article>
     <button v-if="filtered.length > shown" @click="shown += 60">عرض المزيد</button>
+    </template>
   </main>
 </template>
 
@@ -73,4 +85,6 @@ input { width: 100%; padding: .8rem; font-size: 1.05rem; border: 1px solid #bbb;
 .page { color: #999; font-size: .85rem; }
 button { padding: .7rem 1.2rem; border-radius: 10px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
 a { color: #7a4b00; }
+nav { margin: .8rem 0; font-size: 1.05rem; }
+nav a.active { font-weight: 700; text-decoration: none; }
 </style>
