@@ -105,13 +105,12 @@ start()
           <div class="face front">
             <div class="word">{{ card.Word }} <span class="pos">{{ card['Part of Speech'] }}</span></div>
             <div class="trans">{{ card['Arabic Transcription'] }}</div>
-            <div class="hint">انقر لقلب البطاقة</div>
+            <div class="hint">اضغط للقلب</div>
           </div>
           <div class="face back">
             <div class="meaning">{{ card['Arabic Meaning'] }}</div>
             <div v-if="card['Arabic Equivalent']" class="eq">المقابل المطبوع: {{ card['Arabic Equivalent'] }}</div>
             <div class="en">{{ card['English Meaning'] }}</div>
-            <div class="page">صفحة {{ card.Page }}</div>
           </div>
         </div>
       </div>
@@ -129,33 +128,39 @@ start()
 
 <style scoped>
 .dashboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .8rem 0; }
-.stat { background: #fff; border: 1px solid #e3dccb; border-radius: 12px; padding: .8rem; text-align: center; }
-.stat strong { display: block; font-size: 1.5rem; color: #7a4b00; }
+.stat { background: #fff; border: 1px solid #e5e0d3; border-radius: 12px; padding: 1rem; box-shadow: 0 2px 8px rgba(31,58,44,.06); text-align: center; }
+.stat strong { display: block; font-size: 1.5rem; color: #1f3a2c; }
 .stat span { color: #666; font-size: .85rem; }
 .controls, .grade { display: flex; gap: .5rem; flex-wrap: wrap; margin: .8rem 0; align-items: center; }
 button, select { padding: .65rem 1rem; border-radius: 10px; border: 1px solid #bbb; background: #fff; cursor: pointer; font-size: 1rem; }
 button:disabled { opacity: .45; cursor: default; }
 .check { display: flex; gap: .35rem; align-items: center; }
-.bar { height: 12px; background: #e7dfcd; border-radius: 6px; overflow: hidden; margin: .4rem 0; }
-.fill { height: 100%; background: #b07d2b; transition: width .3s; }
-.fill.learn { background: #0a6b3a; }
+.bar { height: 12px; background: #e9e2d0; border-radius: 6px; overflow: hidden; margin: .4rem 0; }
+.fill { height: 100%; background: #b08d3e; transition: width .3s; }
+.fill.learn { background: #1f3a2c; }
 .scene { perspective: 1200px; margin: .8rem 0; }
 .flip { position: relative; min-height: 260px; transform-style: preserve-3d; transition: transform .55s ease; cursor: pointer; }
 .flip.flipped { transform: rotateY(180deg); }
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  background: #fff; border: 1px solid #e3dccb; border-radius: 16px; padding: 1.2rem;
+  background: #fff; border: 1px solid #e5e0d3; border-radius: 14px; padding: 2rem 1.5rem; box-shadow: 0 6px 24px rgba(31,58,44,.10);
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 .face.back { transform: rotateY(180deg); }
-.card { background: #fff; border: 1px solid #e3dccb; border-radius: 12px; padding: 1rem; margin: .7rem 0; }
+.card { background: #fff; border: 1px solid #e5e0d3; border-radius: 12px; padding: 1.25rem; margin: .9rem 0; box-shadow: 0 2px 8px rgba(31,58,44,.06); }
 .word { font-size: 2.1rem; font-weight: 700; direction: ltr; }
-.trans { font-size: 2.1rem; color: #7a4b00; }
+.trans { font-size: 2.1rem; color: #1f3a2c; }
 .pos { color: #666; font-size: 1rem; font-weight: 400; }
 .meaning { font-size: 1.7rem; }
 .en { color: #777; direction: ltr; }
-.eq { color: #0a6b3a; font-weight: 600; }
+.eq { color: #1f3a2c; font-weight: 600; }
 .page, .hint { color: #999; font-size: .9rem; }
 .grade button { flex: 1; padding: .9rem .4rem; font-weight: 700; }
-.yes { background: #e6f4ea; } .no { background: #fdecea; }
+.yes { background: #1f3a2c; color: #fff; border-color: #1f3a2c; } .no { background: #fff; color: #8a3b2e; border-color: #d9c7bd; }
 .summary { text-align: center; }
-@media (max-width: 560px) { .dashboard { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .word, .trans { font-size: 1.8rem; } .meaning { font-size: 1.45rem; } }
+@media (max-width: 560px) {
+  .dashboard { grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+  .stat { padding: .6rem .3rem; } .stat strong { font-size: 1.15rem; }
+  .word, .trans { font-size: 1.5rem; } .meaning { font-size: 1.25rem; }
+  .flip { min-height: 220px; } .grade { display: grid; grid-template-columns: 1fr 1fr; }
+}
 </style>

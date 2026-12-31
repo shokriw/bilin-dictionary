@@ -73,20 +73,21 @@ const visible = computed(() => filtered.value.slice(0, shown.value))
 </template>
 
 <style>
-body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; background: #faf7f0; color: #222; margin: 0; }
-main { max-width: 820px; margin: 0 auto; padding: 1rem; }
-h1 { font-size: 1.5rem; }
+body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; background: #faf8f2; color: #2b2b2b; margin: 0; }
+main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+h1 { font-size: 1.6rem; color: #1f3a2c; }
+@media (max-width: 560px) { main { padding: 1rem .8rem 2.5rem; } h1 { font-size: 1.3rem; } }
 input { width: 100%; padding: .8rem; font-size: 1.05rem; border: 1px solid #bbb; border-radius: 10px; box-sizing: border-box; }
-.card { background: #fff; border: 1px solid #e3dccb; border-radius: 12px; padding: 1rem; margin: .7rem 0; }
+.card { background: #fff; border: 1px solid #e5e0d3; border-radius: 12px; padding: 1.25rem; margin: .9rem 0; box-shadow: 0 2px 8px rgba(31,58,44,.06); }
 .word { font-size: 1.25rem; font-weight: 700; direction: ltr; text-align: right; }
-.trans { font-size: 1.3rem; color: #7a4b00; }
+.trans { font-size: 1.3rem; color: #b08d3e; }
 .pos { color: #666; font-size: .9rem; font-weight: 400; }
 .meaning { font-size: 1.1rem; margin-top: .3rem; }
 .en { color: #777; font-size: .9rem; direction: ltr; text-align: right; }
-.eq { color: #0a6b3a; font-weight: 600; }
+.eq { color: #1f3a2c; font-weight: 600; }
 .page { color: #999; font-size: .85rem; }
 button { padding: .7rem 1.2rem; border-radius: 10px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
-a { color: #7a4b00; }
+a { color: #1f3a2c; }
 nav { margin: .8rem 0; font-size: 1.05rem; }
 nav a.active { font-weight: 700; text-decoration: none; }
 </style>
