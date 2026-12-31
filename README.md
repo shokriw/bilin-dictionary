@@ -16,6 +16,15 @@ A searchable digital edition of entries from Leo Reinisch's *Die Bilin-Sprache* 
 - `arabic.html` — standalone searchable Arabic (RTL) dictionary: [live site](https://shokriw.github.io/bilin-dictionary/arabic.html)
 - `data/dictionary_arabic.csv` — Arabic dataset: Page, Word, Arabic Transcription, Part of Speech, Arabic Meaning, English Meaning, Arabic Equivalent
 
+## Stack
+
+Deliberately simple — no backend, database, framework, or build step:
+
+- **Front end:** standalone HTML files (`index.html`, `arabic.html`) with inline CSS and vanilla JavaScript
+- **Data:** all entries embedded in each page as a JavaScript array, generated from the CSV datasets in `data/`; search and sorting run client-side in the browser
+- **Hosting:** GitHub Pages serving this repository
+- **Pipeline:** dictionary page photos -> extraction into the master CSV/Excel -> regenerate the HTML pages with the new data -> push to GitHub
+
 ## Notes
 
 Transliteration follows Reinisch's notation (á, ā, š, χ, ǔ, ṭ, …). Search in `index.html` is accent-insensitive, so `sanbar` finds *sánbar*.
